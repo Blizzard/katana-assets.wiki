@@ -1,0 +1,38 @@
+This wiki is a collection of information for implementing Asset API Plugins in Foundry's Katana. Foundry's limited documentation is scattered across their website, Python code examples, and header files.
+
+* https://learn.foundry.com/katana/dev-guide/OpsAndOpScript/AssetAPI/Cpp.html
+* https://learn.foundry.com/katana/dev-guide/Plugins/Asset/Cpp.html
+* https://learn.foundry.com/katana/dev-guide/Plugins/Asset/Python.html
+
+An Asset plugin is expected to implement 20 different methods of the Asset API base class. This documentation has grouped those into these categories.
+
+## Resolve
+* [`containsAssetId`](containsAssetId) Input string contains a valid asset id anywhere within it.
+* [`getAssetVersions`](getAssetVersions) Find all the available versions of the given asset.
+* [`isAssetId`](isAssetId) Input string represents a valid asset id.
+* [`resolveAsset`](resolveAsset) Lookup asset id and return path that it references.
+* [`resolveAllAssets`](resolveAllAssets) Replace asset ids found with resolved asset strings.
+* [`resolvePath`](resolvePath) Resolve env vars, asset ids, and file sequences in.
+* [`resolveAssetVersion`](resolveAssetVersion) Returns the version for a given asset id.
+
+## Publish
+
+* [`aaa`](aaa)createAssetAndPath Create asset and optional directory path.
+* [`aaa`](aaa)createTransaction Create optional transaction for multiple assets.
+* [`aaa`](aaa)postCreateAsset Finish asset after the files to be published exist.
+
+## Attributes
+
+* [`buildAssetId`](buildAssetId) Convert string fields into an asset id.
+* [`getRelatedAssetId`](getRelatedAssetId) Find related assets.
+* [`getAssetAttributes`](getAssetAttributes) Get metadata associated with an asset.
+* [`getAssetFields`](getAssetFields) Convert an asset id named string fields.
+* [`getAssetIdForScope`](getAssetIdForScope) Change scope of an asset id.
+* [`setAssetAttributes`](setAssetAttributes) Set metadata associated with asset id.
+
+## Nodegraph
+
+* [`checkPermissions`](checkPermissions) Validate certain operations allowed on asset id.
+* [`getAssetDisplayName`](getAssetDisplayName) Name suitable for displaying to users for an asset id.
+* [`getUniqueScenegraphLocationFromAssetId`](getUniqueScenegraphLocationFromAssetId) Scenegraph location name for an asset id.
+* [`runAssetPluginCommand`](runAssetPluginCommand) Run arbitrary command on an asset id.
