@@ -17,9 +17,9 @@ An Asset plugin is expected to implement 20 different methods of the Asset API b
 
 ## Publish
 
-* [`aaa`](aaa)createAssetAndPath Create asset and optional directory path.
-* [`aaa`](aaa)createTransaction Create optional transaction for multiple assets.
-* [`aaa`](aaa)postCreateAsset Finish asset after the files to be published exist.
+* [`createAssetAndPath`](createAssetAndPath) Create asset and optional directory path.
+* [`createTransaction`](createTransaction) Create optional transaction for multiple assets.
+* [`postCreateAsset`](postCreateAsset) Finish asset after the files to be published exist.
 
 ## Attributes
 
