@@ -3,6 +3,10 @@ This wiki is a collection of information for implementing Asset API Plugins in F
 * https://learn.foundry.com/katana/dev-guide/OpsAndOpScript/AssetAPI/Cpp.html
 * https://learn.foundry.com/katana/dev-guide/Plugins/Asset/Cpp.html
 * https://learn.foundry.com/katana/dev-guide/Plugins/Asset/Python.html
+* https://learn.foundry.com/katana/Content/tg/asset_management_system_plugin_api/asset_management_system.html
+* https://learn.foundry.com/katana/Content/tg/asset_management_system_plugin_api/publishing_asset.html
+
+[[katanascreenshot.jpg]]
 
 An Asset plugin is expected to implement 20 different methods of the Asset API base class. This documentation has grouped those into these categories.
 
@@ -35,4 +39,5 @@ An Asset plugin is expected to implement 20 different methods of the Asset API b
 * [`checkPermissions`](checkPermissions) Validate certain operations allowed on asset id.
 * [`getAssetDisplayName`](getAssetDisplayName) Name suitable for displaying to users for an asset id.
 * [`getUniqueScenegraphLocationFromAssetId`](getUniqueScenegraphLocationFromAssetId) Scenegraph location name for an asset id.
+* [`reset`](reset) Reset any plugin state
 * [`runAssetPluginCommand`](runAssetPluginCommand) Run arbitrary command on an asset id.
