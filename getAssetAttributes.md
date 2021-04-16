@@ -1,49 +1,36 @@
 ```cpp
-void getAssetAttributes(const std::string& assetId, const std::string& scope,
-        StringMap& returnAttrs)
+void getAssetAttributes(
+    const std::string& assetId, 
+    const std::string& scope,
+    StringMap& returnAttrs
+)
 ```
 
-* @param assetId Asset for which to return metadata.
-* @param scope Optional string specifying scope for metadata lookup, such as "name" or "version".
-* @param returnAttrs Fill with key/value strings representing metadata attributes.
+Provide optional metadata and values for an asset.
 
+An asset reference could theoretically provide additional information
+about an asset like comments, types, users, or timestamps. These 
+values could be set through [setAssetAttributes].
 
-Get metadata associated with an asset.
+This differs from [getAssetFields] which are the values that
+uniquely define the asset itself. This function is about 
+additional metadata and information about the asset.
 
-The assetId can also be a scoped item in the asset hierarchy.
+The `scope` argument is used to modify which asset entity the
+attributes come from. It can commonly be set to "version" or 
+"name" which has similar meaning to the `scope` argument 
+in [getAssetForScope].
 
-An asset can optionally have attributes where additional metadata is
-stored, such as comments, or information about the type of asset.
+Remember that all values provided must be converted to strings
+to place inside the `returnAttrs` StringMap.
 
-Katana does not rely on particular attributes to exist, but it
-presumes that there is a mechanism in place for this additional
-data to be read from and written to.
+This call is entirely optional for an asset plugin. It is not used
+by Katana but provided as a general solution. 
+There is no requirement or expectation that this function will
+do anything.
 
-This differs from the above "asset fields" which are the fields that
-uniquely define the asset itself. This metadata may include fields
-such as asset creator, creation time, etc.
+Parameter expressions are given the `assetAttr` function that
+will look up data from this asset plugin. 
 
-The scope is an optional string specifying scope for metadata lookup,
-such as "name" or "version".
-
-Note:  It is fine to leave this method unimplemented if your asset
-management system has no use for it.
-
-The casting sheet example plug-in uses this method and Python
-expressions have access to an assetAttr built-in method that
-retrieves asset attribute information.
-
-Args:
-assetId (str) : String to evaluate
-scope (str) : scope for lookup
-
-Returns:
-(str)
-
-
-
-
-parameter expression,
-assetAttr(assetId, attrName, default=None)
-    Returns metadata associated with an asset.
-    Under the hood, this function calls the current asset plug-in’s getAssetAttributes() method.
+Katana provides an example Casting Sheet plugin that can show 
+this attribute data.

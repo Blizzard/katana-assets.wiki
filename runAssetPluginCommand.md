@@ -1,33 +1,42 @@
 ```cpp
-bool runAssetPluginCommand(const std::string &assetId, const std::string &command, const StringMap &commandArgs)
+bool runAssetPluginCommand(
+    const std::string &assetId, 
+    const std::string &command, 
+    const StringMap &commandArgs
+)
 ```
 
-* @param  assetId Asset id the command will be run on.
-* @param  command Name of the command to run.
-* @param  commandArgs Key-string pair representing the command arguments.
+This arbitrary function is used by Katana to artist operations on
+`LiveGroup` nodes. There are only two possible values Katana 
+will use for the `command` argument.
 
+The `command` argument will be "acquireLock" when a `LiveGroup`
+node is switching to an editable state. 
 
----
-Run an arbitrary command on the asset system.
+The `command` argument will be "releaseLock" when a `LiveGroup`
+node is switching from editable to a locked state. 
 
-When the function to run a custom asset plug-in command is called the
-asset API plug-in uses the AMS to check if the command succeeds or
-fails.
+This function can return False to specify that the operation failed
+or is not allowed. Katana will not change the state of the LiveGroup 
+node when this happens, but this function cannot provide any details 
+to the caller about why the operation failed. This makes returning
+False of limited value, as the artist will often be stuck with no
+information or way to proceed. A dialog with generic information
+will be shown to the user if either operation returns False.
 
-When a livegroup is opened for edit this will get the "acquireLock"
-command sent to with the asset id (commandArgs will be empty).
-When the node becomes unedited, deleted,  or Katana exits
-the "releaseLock" command (again with no commandArgs).
-Be aware that there can be multiple "releaseLock" commands.
-Also know that saved scenes will not maintain live group edit state.
-If False is returned for acquireLock, Katana will prompt the user
-that they cannot edit the node. For releaseLock as False the same
-prompt is shown, and the node remains editable.
+The `commandArgs` provides a theoretical way to pass additional
+named arguments, but it unused by Katana.
 
-Args:
-assetId (str) : String to evaluate
-command (str) : scope for asset id
-commandArgs (dict) : Names arguments for the command
+The [checkPermissions] function fills a similar role for Katana.
 
-Returns:
-(bool) Command successful
+Be aware that there can be multiple "releaseLock" commands
+be sent for a single node when unlocking. It seems Katana will 
+only acquire the lock for a `LiveGroup` once. 
+
+Katana will do a respectable job of releasing locks on edited
+LiveGroup nodes when shutting down or closing the current scene.
+Opening a new Katana scene should never start the session with
+LiveGroups already editable.
+
+TODO are there exposed functions to call custom commands?
+  Probably, but who would ever use them and why?

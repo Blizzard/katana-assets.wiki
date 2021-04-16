@@ -1,50 +1,41 @@
 ```cpp
-void postCreateAsset(AssetTransaction* txn, const std::string& assetType,
-              const StringMap& assetFields, const StringMap& args,
-              std::string& assetId)
+void postCreateAsset(
+    AssetTransaction* txn, 
+    const std::string& assetType,
+    const StringMap& assetFields, 
+    const StringMap& args,
+    std::string& assetId)
 ```
 
-* @param txn Handle to transaction object.  If null, asset/directory creation is done immediately.
-* @param assetType Type of Katana asset to create (e.g. katana scene, image, shadow, etc)
-* @param assetFields GroupAttribute representing asset fields for asset to create (same as getAssetFields output).
-* @param args Additional args used to specify more details (may differ based on assetType).  Examples include
-    "versionUp", which is a boolean determining whether to version up an existing asset.
-* @param assetId Set to the asset id created (or that will be created on transaction commit).
+Finalize Katana's process of writing information to assetIds.
 
-Complete a created version after writing.
+This function gets similar arguments to [createAssetAndPaths].
+Katana will call this after it has finished writing files to the
+assetId resolved location. At minimum, this function doesn't need 
+to do anything. It can simply convert `assetFields` into `assetId` 
+using [getAssetFields].
 
-Builds an asset ID using the fields provided and runs post-publish
-operations for an asset of a given asset type. This is the final step
-of publishing. The fields passed to this function are constructed using
-the asset ID returned by the first publishing step (see
-createAssetAndPath()).
+Katana will only call this after [createAssetAndPaths] has completed
+successfully. Be aware that call could have happened in a different
+process on an entirely different computer. The `assetFields` this
+gets will be the [getAssetFields] from the results of the create call.
 
-Returns "None" for if this step fails (for example when an asset ID
-cannot be constructed). Otherwise the return value will be the string
-used to reference the saved data. For example, when publishing a live
-group, the source parameter will be set to whatever this returns.
+If the `txn` argument is "NULL" then this function should operate immediately.
+The transaction will be provided by [createTransaction] if provided by
+this asset plugin. If a transaction is provided, this function is free to
+immediately or defer creation of the asset until the `commit` or `cancel`
+method is called.
 
-The actual asset creation can be deferred until the transaction
-completes if it is provided, but this should still return the
-expected asset id.
+The `assetType` is a string enumerated by Katana's asset type constants
+like `kFnAssetTyleLookFile` or `kFnAssetTypeLiveGroup`.
 
-The assetType is the type of Katana asset to create
-(e.g. katana scene, image, shadow, etc)
+The `args` is a customizeable collection of information to control the
+asset creation. Common arg values are "versionUp" and "fileExtension".
+Other values are for specific types of output like "colorspace" used 
+by the when creating `kFnAssetTypeImage`. See [createAssetAndPaths]
+for more information about this string map.
 
-The fields argument represents asset fields for asset to create
-(same as getAssetFields output).
-
-Additional args are used to specify more details (may differ based
-on assetType). Examples include "versionUp", which is a boolean
-determining whether to version up an existing asset or "colorspace" if
-the assetId is of the type "image" (in which if this is provided it
-should be seen as an Attribute to be associated with the asset)
-
-Args:
-txn (object) : Transaction object from createTransaction
-assetType (str) : Type of asset, like "image", "shadow", or "katana scene"
-fields (dict) : String fields as used by buildAssetId
-args (dict) : Additional controls, not necessarily string values
-
-Returns:
-(str) asset id for the created id
+If an error occurs, set the `assetId` to an empty string to indicate
+a problem. There is no way to inform the caller of what went wrong
+or why. The code can call `FnLogError` to at least get information
+to where someone could see it.

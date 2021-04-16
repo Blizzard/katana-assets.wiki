@@ -1,16 +1,23 @@
 This wiki is a collection of information for implementing Asset API Plugins in Foundry's Katana. Foundry's limited documentation is scattered across their website, Python code examples, and header files.
 
-* https://learn.foundry.com/katana/dev-guide/OpsAndOpScript/AssetAPI/Cpp.html
-* https://learn.foundry.com/katana/dev-guide/Plugins/Asset/Cpp.html
-* https://learn.foundry.com/katana/dev-guide/Plugins/Asset/Python.html
-* https://learn.foundry.com/katana/Content/tg/asset_management_system_plugin_api/asset_management_system.html
-* https://learn.foundry.com/katana/Content/tg/asset_management_system_plugin_api/publishing_asset.html
+* <https://learn.foundry.com/katana/dev-guide/OpsAndOpScript/AssetAPI/Cpp.html>
+* <https://learn.foundry.com/katana/dev-guide/Plugins/Asset/Cpp.html>
+* <https://learn.foundry.com/katana/dev-guide/Plugins/Asset/Python.html>
+* <https://learn.foundry.com/katana/Content/tg/asset_management_system_plugin_api/asset_management_system.html>
+* <https://learn.foundry.com/katana/Content/tg/asset_management_system_plugin_api/publishing_asset.html>
 
-[[katanascreenshot.jpg]]
+[[katanascreenshot.jpg|Katana 3.2 screenshot from The Foundry]]
 
-An Asset plugin is expected to implement 20 different methods of the Asset API base class. This documentation has grouped those into these categories.
+An Asset plugin is expected to implement 20 different methods of the Asset API base class. For each function this will try to explain:
+* What this method should do
+* Minimum functionality
+* Deal with different types of errors
+* Examples of why and when Katana could call into this method
+
+The methods can loosely be grouped into several categories, in order of importance.
 
 ## Resolve
+
 * [`containsAssetId`](containsAssetId) Input string contains a valid asset id anywhere within it.
 * [`getAssetVersions`](getAssetVersions) Find all the available versions of the given asset.
 * [`isAssetId`](isAssetId) Input string represents a valid asset id.
@@ -41,3 +48,12 @@ An Asset plugin is expected to implement 20 different methods of the Asset API b
 * [`getUniqueScenegraphLocationFromAssetId`](getUniqueScenegraphLocationFromAssetId) Scenegraph location name for an asset id.
 * [`reset`](reset) Reset any plugin state
 * [`runAssetPluginCommand`](runAssetPluginCommand) Run arbitrary command on an asset id.
+
+
+# License
+
+This documentation is released under the Creative Commons CC0 "No Rights Reserved" license.
+<https://creativecommons.org/share-your-work/public-domain/cc0>
+
+By contributing to this wiki you agree to license any text you change or contribute under 
+the CC0 license.

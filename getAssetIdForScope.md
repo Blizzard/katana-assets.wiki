@@ -1,46 +1,42 @@
 ```cpp
-void  getAssetIdForScope(const std::string& assetId, const std::string& scope,
-        std::string& ret)
+void  getAssetIdForScope(
+    const std::string& assetId,
+    const std::string& scope,
+    std::string& ret
+)
 ```
 
-* @param assetId Input asset id.
-* @param scope String specifying scope for result asset id, such as "name" or "version".
-* @param ret Set to result asset id.
+Modify an assetId into another assetId.
 
-Truncates an asset id to the given scope type.
+The most common use for this function is to remove a specific version
+number from an assetId. Katana will pass a `scope` of "name" to
+represent this request.
+
+It is possible for an asset plugin to define additional scopes
+like "shot" or "show". But whatever assetId that returns would
+be defined by the asset plugin.
 
 Should return a more general asset reference to the given asset id.
 For instance, if scope is "name", returns an asset id that doesn't
 include a specific version number. This may not make sense in some
 asset systems, in which case, return the input asset id.
 
-The scope string string specifies a scope for result asset
-id, such as "name" or "version".
+This method must always return an assetId. If the requested scope
+does not match the given `assetId` this function must copy the
+unmodified assetId into `ret`.
 
-This should return the full nid up to the requested scope.
+Katana can also request the `scope` be "version" which may want to
+add information about the latest version to an `assetId` that is
+only for "name".
 
-For example:
+Other methods [getAssetAttributes] and [setAssetAttributes] take a 
+similar `scope` argument to get the behavior of this method without 
+having to call this directly.
 
-getAssetIdForScope("mock://myShow/myShot/myName/myVersion", "shot")
+Katana uses this method with a `scope` of "name" to collapse 
+recently used versions of the same asset name into a single
+entry in the recently used history. That unversioned string 
+will is then be used when loading a recent file with [resolveAsset].
 
-Produces:
-
-mock://myShow/myShot
-
-The returned Asset ID no longer contains the name and version components.
-This is used by the assetAttr() built-in function that Python expressions have access to, and by Katana internally.
-
-This is used by the "recent files" menu to collapse different version
-from the same element into a single entry. This string is then used
-for the load, so that the latest version is actually loaded. This will
-always use scope="name"
-
-It is also used by look manager? This will always use
-scope="version".
-
-Args:
-assetId (str) : String to evaluate
-scope (str) : scope for asset id
-
-Returns:
-(str)
+It is possible `LookFileManager` will also use this call with `scope`
+always set to "version".

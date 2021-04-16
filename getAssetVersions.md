@@ -1,18 +1,21 @@
 ```cpp
-void getAssetVersions(const std::string& assetId, StringVector& ret)
+void getAssetVersions(
+    const std::string& assetId, 
+    StringVector& ret
+)
 ```
 
-* @param assetId The asset who's versions we want
-* @param ret The string vector of available versions
+Get a list of available version for an assetId for
+an artist to select from.
 
-Return the versions and tags of this asset.
+The returned versions must be a list of strings, but they
+are not limited to numeric version numbers. Artists
+could select from labels or statuses like "best", "latest",
+or "official".
 
-This is used by the Importomatic, to allow users to choose an
-asset version in the Importomatic versions column
-and by the CastingSheet plug-in.
+If the given `assetId` is not valid, or has no versions
+this can return immediately with no changes.
 
-Args:
-assetId (str) : String to evaluate
-
-Returns:
-((str)) Tuple of version numbers as strings
+This version list is only used by the `Importomatic` node
+when users click on the version column. It will pass the
+selected value to [resolveAssetVersion].

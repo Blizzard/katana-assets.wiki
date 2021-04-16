@@ -1,20 +1,16 @@
 ```cpp
-bool containsAssetId(const std::string& str)
+bool containsAssetId(
+    const std::string& str
+)
 ```
 
-* @param str The string to test.
+This is similar to [isAssetId] but should check if a assetId
+appears anywhere in the string.
 
-True if input string contains a valid asset id anywhere within it.
+This should only check that a properly formatted assetId exists
+in the string. It should not do any lookups to ensure the assetId
+exists.
 
-Should parse the input string to determine whether it contains a valid
-asset id. Should not attempt to determine whether any asset ids found
-in the string actually exist in the asset database.
-
-The string parameter uses this method prior to expanding the Asset IDs
-it may contain, when getFileSequenceValue() is called.
-
-Args:
-    value (str) : String to evaluate
-
-Returns:
-    (bool) Any asset id could be found
+String parameters provide a `getFileSequenceValue` method that
+will call this before calling [resolveAllAssets] if this returns
+true.

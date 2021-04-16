@@ -1,69 +1,59 @@
 ```cpp
-void  resolvePath(const std::string& str, const int frame, std::string& ret)
+void resolvePath(
+    const std::string& str, 
+    const int frame, 
+    std::string& ret
+)
 ```
 
-* @param str Input path string to resolve.
-* @param frame Frame number to resolve file sequences with.
-* @param ret Set to resolved path string.
+This function should resolve any assetId, environment variables,
+and expand user directories referenced with a `~` tilde.
+It should also use the current FileSequence plugin to resolve
+file sequence patterns in the filename.
 
-Resolve environment variables and frame references in a path.
+The `str` argument does not need to be an assetId, but it can be.
+It can be any string that is intended to be used as a file path.
+It may already be a perfectly valid, resolved file path that doesn't
+need any modifications.
 
-First resolve env vars in input path string, then resolve asset ids,
-and finally file sequences. File sequence will most likely be resolved
-using default file sequence plugin from host. This is a good
-candidate for some base functionality on the plugin side.
+The resulting string must always be copied into the `ret`
+argument. If the incoming `str` has nothing to do with
+file paths, the incoming string must be copied to `ret` without 
+changed.
 
-resolvePath() is called in place of resolveAsset() whenever time is
-a significant factor in asset resolution.
+This is a more featured resolution than [resolveAsset] or
+[resolveAllAssets].
 
-resolvePath() is used extensively for resolving procedural arguments
-in render plug-ins. It is used by the Material and RiProcedural
-resolvers, and the Look File Manager. It can be accessed in
-Attribute Scripts via the AssetResolve() function in an
-Attribute Script Util module.
+This function will likely need to maintain a cache to perform well.
+While rendering a typical scene, it will be called thousands and
+millions of time over most strings being sent to the renderer.
+This includes whitespace only data, LUA code, and every string going
+to the renderer. Katana will pass the same attribute values repeatedly
+each time they are found in the scenegraph.
 
-Resolves the asset ID and inserts the specified frame using the
-currently selected FileSequence plug-in.
+Foundry's provided examples and default asset plugin source code
+have reasonable examples of substituting environment variables.
+Running the frame sequence plugin can be done with a couple of lines
+that look like
 
-During rendering this function gets destroyed by calling with about
-every string in the scenegrah. Lua expressions, empty strings, wierd
-identifiers all go through this function looking for the asset to
-resolve and frame number to be replaced.
+```cpp
+    if (FnKat::DefaultFileSequencePlugin::isFileSequence(path))
+    {
+        path = FnKat::DefaultFileSequencePlugin::resolveFileSequence(path, frame);
+    }
+```
 
-There is no `isAssetId` call before
+This function is used extensively while resolving procedural and 
+material attributes for rendering. It will also be called by the
+`LookFileManager` node. Attribute scripts have an `AssetResolve`
+function and parameter expressions define `resolvePath` that both
+pass their arguments to this plugin method.
 
-Args:
-assetId (str) : String to evaluate
-frame (int) : Current frame number
+Be aware that this will also be passed scenegraph locations which
+look similar to file paths. It may be wise to ignore all strings 
+that start with `/root/` and copy them to `ret` unaltered.
 
-Returns:
-(str) Substituded ids with file paths
-
-
-        # If nid is an element of 'katanascene' then auto resolve
-        # the best version number. This is needed because Katana
-        # will call getAssetIdForScope and then try to load that
-        # directly, for the recent files menu.
-        # Otherwise, we normally do not want auto version resolution
-
-Must return original string if there is no assetid to resolve
-
-Be careful of scenegraph locations that tend to look like file paths.
-Perhaps ignoring any string prefixed with /root/
-(If trying to normalize file paths for windows and linux)
-
-May want to invoke the registered file sequence plugin?
-            fileSequencePlugin = AssetAPI.GetDefaultFileSequencePlugin()
-            if fileSequencePlugin:
-                if fileSequencePlugin.isFileSequence(resolvedAsset):
-                    # Get the FileSequence object and resolve the sequence with
-                    # the frame passed to this function.
-                    fileSequence = fileSequencePlugin.getFileSequence(resolvedAsset)
-                    resolvedAsset = fileSequence.getResolvedPath(frame)
-                    resolvedAsset = bfd.path.toUnix(resolvedAsset)
-
-
-parameter expression,
-resolvePath(path, frame, default=None)
-    Returns the resolved asset string for the given asset id, with environment variables and file sequences resolved.
-    Under the hood, this function calls the current asset plug-in’s resolvePath() method.
+When Katana opens a file for interactive editing, it will often
+call this method on an assetId that has no version. It is up to
+this function to determine the best version for loading and
+resolve that file path for a `.katana` file.

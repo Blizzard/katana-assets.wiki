@@ -1,21 +1,28 @@
 ```cpp
-void  reset()
+void reset()
 ```
 
-Convert an asset id into a file path.
+This gives the plugin an opportunity to clean up any unneeded state
+or discard any volatile data that is cached.
 
-Lookup asset id in asset system and return path (or other string)
-that it references.
+It is a good idea for a production asset plugin to implement some
+form of caching. Some calls like [resolvePath] and [isAssetId] will 
+be called aggressively with repeated values.
 
-This is used to convert file paths for reading and writing files
-in the asset system.
+There is no required operation for this function, but artists should
+expect externally modified data to be represented by the asset
+plugin after this operation.
 
-The path can contain a frame number identifier if it represents a
-sequence. See `resolvePath` for a fully resolved path to the file
-system.
+There are no arguments, nothing to return, and no possible error
+conditions to be aware of.
 
-Args:
-assetId (str) : String to evaluate
+Katana will most often call this when an interactive artist runs
+the "Flush Caches" action from Katana's toolbar or main menu.
 
-Returns:
-(str or None) File path on disk
+Artists should be aware that a single Katana session may often have
+multiple asset plugins running in different processes. Resetting
+from the Main interface does not necessarily reset all instances
+of the asset api.
+
+TODO -- is this called on major scene state events like file open or render?
+TODO -- is there an Event emitted when this is run?

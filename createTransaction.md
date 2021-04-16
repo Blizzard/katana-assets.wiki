@@ -2,51 +2,41 @@
 AssetTransaction * createTransaction()
 ```
 
-* @return Pointer to heap-allocated instance of derived AssetTransaction.  Caller owns
-    returned instance.  If asset plugin does not support transactions, always return 0x0.
+When Katana prepares to render, it may create several assets at once
+for multiple Render nodes. It will wrap this operation in a transaction.
 
+This function does not need to be implemented by subclasses. Unlike
+other asset methods which are abstract and required.
+
+If implemented, the method must return a heap allocated subclass of
+`AssetTransaction` allocated with the `new` operator. Otherwise the
+method can return NULL to indicate no transaction.
+
+The resulting transaction is passed to the create methods
+[createAssetAndPaths] or [PostCreateAsset]. Katana will call
+the `cancel` or `commit` method this provides as needed.
+
+The base transaction class is defined like this:
 
 ```cpp
     class FNASSET_API AssetTransaction
     {
     public:
-      AssetTransaction() {/* Empty */}
-      virtual ~AssetTransaction() {/* Empty */}
-
-      /** @brief Cancel transaction.
-       */
+      AssetTransaction() { }
+      virtual ~AssetTransaction() { }
       virtual void cancel() = 0;
-
-      /** @brief Commit transaction.
-       */
       virtual bool commit() = 0;
     };
 ```
 
+Creating and using transactions is entirely optional for an asset
+plugin. It is simplest to not bother.
 
-Create a transaction for rolling back a series of publishes.
+The downside to not implementing a transaction is that Katana
+could leave behind unused created assets in the case of a
+failure partway through preparing to render.
 
-Creates a transaction object that might be able to rollback a series of
-actions performed by the plugin. This function can return None if the Asset
-Management System does not support transactions.
-
-It allows Katana to create assets in bulk. If createTransaction is
-implemented to return a custom transaction object, then the object
-must have commit and cancel methods that take no arguments. The commit
-method should submit the operations accumulated in the transaction
-to the Asset Repository. The cancel method should rollback the publish
-operations accumulated in the transaction.
-
-The transaction is passed by Katana to createAssetAndPath() and to
-postCreateAsset(). An example of this is in the Render node.
-The render and output nodes will create a separate transaction for
-the "pre" and "post" create steps. These are usually triggered on
-the output node itself with a "Pre-Render Publish Asset" and a
-"Post-Render Publish Asset" command in the action menu. Both of these
-have a "version up" variant.
-
-
-
-The transaction is passed by Katana to createAssetAndPath() and to postCreateAsset(). An example of this is in the Render node.
-
-Note:  For Python asset plug-ins, this method must be implemented but it may return None. In C++, this method may be implemented; where it is, it must return an asset transaction object.
+Render nodes have separate "Pre-Render Publish Asset"
+and "Post-Render Publish Asset" actions available in the API
+and context menus. These are run independently and will each
+create their own transaction for all related Render nodes.

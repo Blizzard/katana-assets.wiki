@@ -1,34 +1,31 @@
 ```cpp
-void  resolveAllAssets(const std::string& str, std::string& ret)
+void  resolveAllAssets(
+    const std::string& str, 
+    std::string& ret
+)
 ```
 
-* @param str Input string to resolve.
-* @param ret Set to resolved asset string.
+Given an arbitrary string of text, find all whitespace separated
+assetId tokens and replace them with resolved file paths.
 
-Convert multiple asset id into a file path.
+The resulting text must be copied into the `ret` argument. If no
+assetIds are found, the `ret` will be a complete copy of `str`.
 
-Convert a string with potentially multiple asset ids and modify
-them in place with file paths.
+If your assetId tokens can contain whitespace you will need to
+quote or escape them somehow.
 
-This is used to convert file paths for reading and writing files
-in the asset system.
+There should be no error conditions or problems. If some part
+of the string represents an invalid assetId it should generally
+be unaltered when passed to `ret`.
 
-This is used by
-* Python expressions using assetResolve() that takes a whitespace
-separated list of ids
-* String parameters method called getFileSequenceValue()
-* ImageWrite node postScripts. An ImageWrite node can execute post scripts
-commands. The Asset IDs in these commands are automatically expanded.
+This function is not used as commonly as the regular [resolveAsset]
+or [resolvePath] functions. It will also be called on arbitrary
+strings, without first being tested with [containsAssetIds].
 
-Args:
-text (str) : String to evaluate
+This will be run on arbitrary command line statements, like the
+`ImageWrite` `postScripts` parameter. It will also be run when 
+any string parameter's `getFileSequenceValue` method is called.
 
-Returns:
-(str) Substituded ids with file paths
-
-
-
-parameter expression,
-resolveAsset(assetId, default=None)
-    Returns the resolved asset string for the given asset id
-    Under the hood, this function calls the current asset plug-in’s resolveAllAssets() method.
+Parameter expressions also have an `assetResolve` function available
+which will pass a string argument to this method after first
+checking with [containsAssetId].

@@ -1,101 +1,91 @@
 ```cpp
-void  createAssetAndPath(AssetTransaction* txn, const std::string& assetType,
-        const StringMap& assetFields, const StringMap& args, bool createDirectory,
-        std::string& assetId)
+void  createAssetAndPath(
+    AssetTransaction* txn, 
+    const std::string& assetType,
+    const StringMap& assetFields, 
+    const StringMap& args, 
+    bool createDirectory,
+    std::string& assetId)
 ```
 
-* @param txn Handle to transaction object.  If null, asset/directory creation is done immediately.
-* @param assetType Type of Katana asset to create (e.g. katana scene, image, shadow, etc)
-* @param assetFields GroupAttribute representing asset fields for asset to create (same as getAssetFields output).
-* @param args Additional args used to specify more details (may differ based on assetType).  Examples include
-    "versionUp", which is a boolean determining whether to version up an existing asset or "colorspace"
-    if the assetId is of the type "image" (in which if this is provided it should be seen as an Attribute
-    to be associated with the asset)
-* @param createDirectory Boolean specifying whether to create the directory associated with this asset.
-* @param assetId Set to the asset id created (or that will be created on transaction commit).
+Called by Katana to create assets before writing any file to an assetId.
+This is called for multiple write operations, like saving the current 
+Katana session, writing live groups, baking materials, and outputting from
+`Render` or `Write` nodes.
 
+This function must return the assetId that will be written to by
+Katana. This must be copied into the `assetId` argument. 
 
-Create the disk and asset requirements for a new version.
+If the `txn` argument is "NULL" then this function should operate immediately.
+The transaction will be provided by [createTransaction] if provided by
+this asset plugin. If a transaction is provided, this function is free to
+immediately or defer creation of the asset until the `commit` or `cancel`
+method is called. When deferring asset creating with a transaction, this
+function still must return the `assetId` that will be generated when
+the transaction is committed.
 
-Builds an asset ID using the fields provided and prepares to publish
-an asset of a given asset type. This is the first step of publishing
-and Katana will use the resolved value of the asset ID returned by this
-as the location to write out the asset.
+The `assetType` is a string enumerated by Katana's asset type constants
+like `kFnAssetTyleLookFile` or `kFnAssetTypeLiveGroup`.
 
-Returns "None" for unsupported asset types or if this step fails (for
-example when the directory structure could not be written to).
+The `args` is a customizeable collection of information to control the
+asset creation. Common arg values are "versionUp" and "fileExtension".
+Other values are for specific types of output like "colorspace" used 
+by the when creating `kFnAssetTypeImage`. These same arguments
+are passed to [postAssetCreate].
 
-This creates or updates an asset entry, given a collection of fields
-and an asset type. It returns the ID of the asset, which resolves to
-a valid file path. It is invoked prior to writing an asset. The fields
-passed to createAssetAndPath() may be the result of a decomposed
-Asset ID stored as a parameter on a node.
+The `createDirectory` controls if Katana wants the actual resolved
+`assetId` location to exist on disk when this method returns.
 
-Both createAssetAndPath() and postCreateAsset() are used by Katana
-mechanisms that write assets. The Asset ID returned from
-createAssetAndPath() is used to create the fields passed to
-postCreateAsset(). The result from postCreateAsset() is used from
-that point onward (such as in the File > Open Recent menu or in
-any references to that asset ID in the current scene):
+If an error occurs, set the `assetId` to an empty string to indicate
+a problem. There is no way to inform the caller of what went wrong
+or why. The code can call `FnLogError` to at least get information
+to where someone could see it.
 
-assetFields1 = assetPlugin.getAssetFields(assetId, True)
-id1 = assetPlugin.createAssetAndPath(..., assetFields1, ...)
-[Write Katana project file, for example]
-assetFields2 = assetPlugin.getAssetFields(id1, True)
-id2 = assetPlugin.postCreateAsset(..., assetFields2, ...)
+Katana will generate new asset fields by calling [getAssetFields]
+on the resulting `assetId` and passing those fields to [postCreateAsset]
+after writing all files.
 
-This is done to allow a temporary file path to be used for the
-write operation. The LookFileBake node and the Render node use
-these methods.
+The `args` will often contain a combination of "versionUp" and
+"publish" values. These are string set to "True" or "False" to
+indicate a boolean state. When different "Save" operations are
+initiated from the main menu, these args will be set as
 
-(see more, https://learn.foundry.com/katana/3.1/Content/tg/asset_management_system_plugin_api/publishing_asset.html)
-
-The actual asset creation can be deferred until the transaction
-completes if it is provided, but this should still return the
-expected asset id.
-
-The assetType is the type of Katana asset to create
-(e.g. katana scene, image, shadow, etc)
-
-The fields argument represents asset fields for asset to create
-(same as getAssetFields output). This will usually be generated by
-the asset browser dialog for publishing.
-
-Additional args are used to specify more details (may differ based
-on assetType). Examples include "versionUp", which is a boolean-string
-determining whether to version up an existing asset or "colorspace" if
-the assetId is of the type "image" (in which if this is provided it
-should be seen as an Attribute to be associated with the asset)
-The "publish" key is a boolean that controls whether to publish
-the resulting scene as the current version.
-
-Using "File->Save As" generates args dictionary of
+```javascript
+# Using "File->Save As" generates args
 {'versionUp': 'True', 'publish': 'False'}
-Using "File->Save" generates arg dictionary of
+
+# Using "File->Save" generates arg 
 {'versionUp': 'False', 'publish': 'False'}
-And "File->Version Up and Save" args are
+
+# And "File->Version Up and Save" args are
 {'versionUp': 'True', 'publish': 'True'}
-The args for live group publish (with or without finish editing)
+
+# The args for live group publish (with or without "finish editing")
 {'versionUp': 'True'}
 
-Modifying args in this function has no effect, an original copy is
-then sent to post publish.
+```
 
-Args:
-txn (object) : Transaction object from createTransaction
-assetType (str) : Type of asset, like "image", "shadow", or "katana scene"
-fields (dict) : String fields as used by buildAssetId
-args (dict) : Additional controls, not necessarily string values
-createDirectory (bool) : Create requested directories for this asset
+Most save operations in the Katana API accept an optional
+StringMap (or Python dictionary). These values can be used to 
+drive custom asset system behavior through the `args` string map.
+For example
 
-Returns:
-(str) asset id for the created id
+```
+    KatanaFile.Save(fileNameOrAssetId, extraOptionsDict=None)
+    KatanaFile.Export(fileNameOrAssetId, nodes, extraOptionsDict=None)
+    LiveGroup.exportAsset(filenameOrAssetID, extraOptions=None)
+```
 
+When artists are interactively publishing, additional arguments can 
+be defined in the interface created by `BaseAssetWidgetDelegate.configureAssetBrowser`.
 
+These allow asset specific arguments for tags, labels, and custom states
+to be passed as `args` to the publishing functions.
 
-Python API Call
+Katana uses this with [postCreateAsset] function to create, write, and
+complete asset creation. There is no way to pass additional information
+to [postCreateAsset] since it can sometimes run at a different time in
+a different process.
 
- KatanaFile.Save(fileNameOrAssetId, extraOptionsDict=None)
-     Saves a Katana scene. If fileNameOrAssetId is an assetId then the scene will be published via the asset management system plugin (internally calling createAssetAndPath(), then save the file and finally calling postCreateAsset()).
-        extraOptionsDict (dict) – A dictionary with extra options that will be passed to the createAssetAndPath() and postCreateAsset() functions as args.
-KatanaFile.Export(fileNameOrAssetId, nodes, extraOptionsDict=None)
+Katana will call [getAssetFields] on the resulting `assetId` and pass
+them to [postCreateAsset].

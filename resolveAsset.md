@@ -1,24 +1,23 @@
 ```cpp
-void  resolveAsset(const std::string& assetId, std::string& ret)
+void  resolveAsset(
+    const std::string& assetId, 
+    std::string& ret
+)
 ```
 
-* @param assetId Asset id to resolve.
-* @param ret Set to resolved asset string.
+Convert a string that should contain an assetId into a resolved file path.
+The `ret` string should get a copy of the resulting file path.
 
-Convert an asset id into a file path.
+Mostly Katana will use the [resolveAllAssets] or [resolvePath] plugin 
+methods to convert assetIds into file paths.
 
-Lookup asset id in asset system and return path (or other string)
-that it references.
+If the resulting `ret` is for a sequence of filenames, the frame numbers
+should be encoded in a format that is understood by the current
+FileSequence plugin. This will be something like `.####.` in the filename.
+The other [resolvePath] method has enough information to substitute a
+single numbered filename.,
 
-This is used to convert file paths for reading and writing files
-in the asset system.
-
-The path can contain a frame number identifier if it represents a
-sequence. See `resolvePath` for a fully resolved path to the file
-system.
-
-Args:
-assetId (str) : String to evaluate
-
-Returns:
-(str or None) File path on disk
+Katana will still call this function on arbitrary strings, so not
+every `assetId` argument will be considered a valid [isAssetId]
+value. When an invalid `assetId` is provided, it should be copied
+the the `ret` result argument with no changes.

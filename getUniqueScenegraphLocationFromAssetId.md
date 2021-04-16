@@ -1,27 +1,31 @@
 ```cpp
-void  getUniqueScenegraphLocationFromAssetId(const std::string& assetId,
-              bool includeVersion, std::string& ret)
+void  getUniqueScenegraphLocationFromAssetId(
+    const std::string& assetId,
+    bool includeVersion, 
+    std::string& ret
+)
 ```
 
-* @param assetId Input asset id to represent as scenegraph location path.
-* @param includeVersion allows to specify if the scenegraph location path should contain the asset version
-* @param ret Set to scenegraph location path.
+Define a unique fragment of a scenegraph path for an assetId.
 
-Return a valid scenegraph location path that uniquely represents the input asset id.
+This section of a scenegraph path is used when loading multiple
+assetIds into Katana's scenegraph. It is used by nodes like 
+`Importmatic` and `LookFileManager`.
 
-This will be used as the default location for look file materials loaded into
-the Katana scene, for example.  (Example: /name/version/other/fields).
+The returned scenegraph can be of arbitrary depth. The choice
+is up to the asset plugin and the preference of artists when
+using these nodes.
 
-includeVersion specifies the scenegraph location path should
-contain the asset version.
+The generated scenegraph path fragment should avoid leading
+or trailing slashes. Only valid scenegraph characters are allowed,
+so avoid non-alphanumeric characters like punctuation. Underscores
+are allowed.
 
-Provides a scene graph path for an asset, as a string, so that it can
-be placed easily in the Scene Graph tab, and is currently used by
-the LookFileManager.
+The simplest implementation will return a short, valid scenegraph
+name for the asset like "hero". When `includeVersion` is true, it should 
+append a child location, like "hero/ver20".
 
-Args:
-assetId (str) : String to evaluate
-includeVersion (bool) : Scenegraph path should include version
-
-Returns:
-(str)
+Studios implementing this plugin may want to define more hierarchy based
+on variants or asset fields. This could generate a result like
+"villain/burnt/lod" or "villain/v0015/burnt/lod", depending on if the
+version is requested with `includeVersion`.

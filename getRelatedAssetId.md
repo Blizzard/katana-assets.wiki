@@ -1,36 +1,25 @@
 ```cpp
-void  getRelatedAssetId(const std::string& assetId, const std::string& relation,
-        std::string& ret)
+void  getRelatedAssetId(
+    const std::string& assetId, 
+    const std::string& relation,
+    std::string& ret
+)
 ```
 
-* @param assetId Input asset id for which to find related asset.
-* @param relation String representing relationship type.
-* @param ret Set to related assed id (or empty string if no related asset is found).
+Find a related assetId from an arbitrarily defined relationship.
 
-Asset id that is related to input asset, given a relationship type.
+This allows Katana to find related assets from an existing `assetid`.
 
-A general function for getting related assets. An current example
-in Katana is an "argsxml" asset defining the UI for a renderer
-procedural asset.
+The `relation` argument is an arbitrary string. The only value
+Katana will provide is "argsxml" to help discover parameter
+information for procedurals that come from assetIds.
 
-Given an Asset ID and a string representing a relationship or
-connection, returns another Asset ID. For example, with a shader
-file that has an Args file getRelatedAssetId() can be used to get
-the Asset ID of the Args file from the Asset ID of the shader.
-The contexts listed in Asset Types and Contexts are passed to
-getRelatedAssetId().
+I the relationship is unknown, this should set `ret` to an empty
+string. Katana will perform normally if this always sets an
+empty string.
 
-If getRelatedAssetId() returns either None, or an empty string, Katana
-looks up the Args file in the default fashion, relative to the .so file location.
-
-If getRelatedAssetId() returns anything other than None or an empty
-string, Katana attempts to load the returned Asset ID. If, for any
-reason, that Asset ID is not valid, Katana does not fall back to the
-default behavior, but gives a load error.
-
-Args:
-assetId (str) : String to evaluate
-relation (str) : Description of the relationship
-
-Returns:
-(str) Asset id or empty string
+Katana will fallback on its default behavior for "argxml" when
+`ret` is empty. This means Katana will search for the files
+it needs relative to the file path for the shared library.
+When this plugin does provide a value in `ret`, Katana
+will resolve the results and never fallback on relative file searches.
