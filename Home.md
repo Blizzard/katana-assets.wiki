@@ -2,11 +2,11 @@ This wiki is a collection of information for implementing Asset API Plugins in F
 
 [[katanascreenshot.jpg|Katana 3.2 screenshot from The Foundry]]
 
-An Asset plugin is expected to implement 20 different methods of the Asset API base class. For each function this wik will try to explain:
+An Asset plugin is expected to implement 20 different methods of the Asset API base class. For each function this wiki will try to explain:
 * What this method should do
-* Minimum functionality
+* Minimum functionality needed
 * Deal with different types of errors
-* Examples of why and when Katana could call into this method
+* Examples of why and when Katana could call this
 
 The methods can loosely be grouped into several categories, in order of importance.
 
