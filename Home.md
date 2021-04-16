@@ -54,7 +54,7 @@ the CC0 license.
 
 # Foundry Documentation
 
- Foundry's limited documentation is scattered across Python code examples, header files, and many disconnected fragments in their own documentation.
+ Foundry's limited documentation is spread across Python code examples, header files, and disconnected fragments in their Katana documentation.
 
 * <https://learn.foundry.com/katana/dev-guide/OpsAndOpScript/AssetAPI/Cpp.html>
 * <https://learn.foundry.com/katana/dev-guide/Plugins/Asset/Cpp.html>
