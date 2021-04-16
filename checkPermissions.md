@@ -11,7 +11,7 @@ operation.
 This is unused by Katana, just return `true` and be done with it.
 
 When LiveGroup nodes are locked and unlocked they go through
-['runAssetPluginCommand'](runAssetPluginCommand) which performs a similar check.
+[runAssetPluginCommand](runAssetPluginCommand) which performs a similar check.
 
 The `context` string map is intended to be used to define the values needed to
 perform the operation. A provided example would look like this in json:

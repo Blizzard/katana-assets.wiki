@@ -16,4 +16,4 @@ immediately with no changes.
 
 This version list is only used by the `Importomatic` node when users click on
 the version column. It will pass the selected value to
-['resolveAssetVersion'](resolveAssetVersion).
+[resolveAssetVersion](resolveAssetVersion).

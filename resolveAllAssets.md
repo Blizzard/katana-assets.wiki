@@ -19,9 +19,9 @@ represents an invalid assetId it should generally be unaltered when passed to
 `ret`.
 
 This function is not used as commonly as the regular
-['resolveAsset'](resolveAsset) or ['resolvePath'](resolvePath) functions. It
+[resolveAsset](resolveAsset) or [resolvePath](resolvePath) functions. It
 will also be called on arbitrary strings, without first being tested with
-['containsAssetIds'](containsAssetIds).
+[containsAssetIds](containsAssetIds).
 
 This will be run on arbitrary command line statements, like the `ImageWrite`
 `postScripts` parameter. It will also be run when any string parameter's

@@ -18,8 +18,8 @@ The resulting string must always be copied into the `ret` argument. If the
 incoming `str` has nothing to do with file paths, the incoming string must be
 copied to `ret` without changed.
 
-This is a more featured resolution than ['resolveAsset'](resolveAsset) or
-['resolveAllAssets'](resolveAllAssets).
+This is a more featured resolution than [resolveAsset](resolveAsset) or
+[resolveAllAssets](resolveAllAssets).
 
 This function will likely need to maintain a cache to perform well. While
 rendering a typical scene, it will be called thousands and millions of times

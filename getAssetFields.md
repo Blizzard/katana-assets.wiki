@@ -10,12 +10,12 @@ Parse an assetId into a set of fields that it represents.
 
 Katana doesn't use the returned fields itself. They are only needed to pass to
 other asset plugin methods. The fields are used for the publish functions,
-['createAssetAndPath'](createAssetAndPath) and
-['createAssetAndPath'](createAssetAndPath). The fields can also be converted
+[createAssetAndPath](createAssetAndPath) and
+[createAssetAndPath](createAssetAndPath). The fields can also be converted
 back into an assetId with [buildAssetId].
 
 These field values are different than the assetId attributes used by
-['getAssetAttributes'](getAssetAttributes). The fields only need to be the
+[getAssetAttributes](getAssetAttributes). The fields only need to be the
 individual values that identify the assetId. The attributes are used to identify
 optional metadata and information about the assetId.
 

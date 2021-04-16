@@ -26,7 +26,7 @@ information will be shown to the user if either operation returns False.
 The `commandArgs` provides a theoretical way to pass additional named arguments,
 but it unused by Katana.
 
-The ['checkPermissions'](checkPermissions) function fills a similar role for
+The [checkPermissions](checkPermissions) function fills a similar role for
 Katana.
 
 Be aware that there can be multiple "releaseLock" commands be sent for a single

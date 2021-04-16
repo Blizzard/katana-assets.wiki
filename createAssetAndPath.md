@@ -39,8 +39,8 @@ There is no way to inform the caller of what went wrong or why. The code can
 call `FnLogError` to at least get information to where someone could see it.
 
 Katana will generate new asset fields by calling
-['getAssetFields'](getAssetFields) on the resulting `assetId` and passing those
-fields to ['createAssetAndPath'](createAssetAndPath) after writing all files.
+[getAssetFields](getAssetFields) on the resulting `assetId` and passing those
+fields to [createAssetAndPath](createAssetAndPath) after writing all files.
 
 The `args` will often contain a combination of "versionUp" and "publish" values.
 These are string set to "True" or "False" to indicate a boolean state. When
@@ -78,10 +78,10 @@ in the interface created by `BaseAssetWidgetDelegate.configureAssetBrowser`.
 These allow asset specific arguments for tags, labels, and custom states to be
 passed as `args` to the publishing functions.
 
-Katana uses this with ['createAssetAndPath'](createAssetAndPath) function to
+Katana uses this with [createAssetAndPath](createAssetAndPath) function to
 create, write, and complete asset creation. There is no way to pass information
-to ['createAssetAndPath'](createAssetAndPath) since it can sometimes run at a
+to [createAssetAndPath](createAssetAndPath) since it can sometimes run at a
 different time in a different process.
 
-Katana will call ['getAssetFields'](getAssetFields) on the resulting `assetId`
-and pass them to ['createAssetAndPath'](createAssetAndPath).
+Katana will call [getAssetFields](getAssetFields) on the resulting `assetId`
+and pass them to [createAssetAndPath](createAssetAndPath).

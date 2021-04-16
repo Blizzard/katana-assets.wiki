@@ -20,10 +20,10 @@ represent the currently loaded file.
 This is also used by the `LookFileManager` node and `Importomatic` plugin for
 Alembic references.
 
-This is similar to ['getAssetIdForScope'](getAssetIdForScope) that Katana
+This is similar to [getAssetIdForScope](getAssetIdForScope) that Katana
 sometimes uses to simplify an assetId, but those results are intended to still
 valid assetIds.
 
 This is also similar to
-['getUniqueScenegraphLocationFromAssetId'](getUniqueScenegraphLocationFromAssetId)
+[getUniqueScenegraphLocationFromAssetId](getUniqueScenegraphLocationFromAssetId)
 that Katana uses to generate scenegraph location names from an asset id.

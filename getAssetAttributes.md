@@ -10,15 +10,15 @@ Provide optional metadata and values for an asset.
 
 An asset reference could theoretically provide additional information about an
 asset like comments, types, users, or timestamps. These values could be set
-through ['setAssetAttributes'](setAssetAttributes).
+through [setAssetAttributes](setAssetAttributes).
 
-This differs from ['getAssetFields'](getAssetFields) which are the values that
+This differs from [getAssetFields](getAssetFields) which are the values that
 uniquely define the asset itself. This function is about additional metadata and
 information about the asset.
 
 The `scope` argument is used to modify which asset entity the attributes come
 from. It can commonly be set to "version" or "name" which has similar meaning to
-the `scope` argument in ['getAssetForScope'](getAssetForScope).
+the `scope` argument in [getAssetForScope](getAssetForScope).
 
 Remember that all values provided must be converted to strings to place inside
 the `returnAttrs` StringMap.

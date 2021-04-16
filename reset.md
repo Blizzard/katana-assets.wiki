@@ -6,8 +6,8 @@ This gives the plugin an opportunity to clean up any unneeded state or discard
 any volatile data that is cached.
 
 It is a good idea for a production asset plugin to implement some form of
-caching. Some calls like ['resolvePath'](resolvePath) and
-['isAssetId'](isAssetId) will be called aggressively with repeated values.
+caching. Some calls like [resolvePath](resolvePath) and
+[isAssetId](isAssetId) will be called aggressively with repeated values.
 
 There is no required operation for this function, but artists should expect
 externally modified data to be represented by the asset plugin after this

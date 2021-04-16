@@ -13,8 +13,8 @@ If implemented, the method must return a heap allocated subclass of
 return NULL to indicate no transaction.
 
 The resulting transaction is passed to the create methods
-['createAssetAndPaths'](createAssetAndPaths) or
-['PostCreateAsset'](PostCreateAsset). Katana will call the `cancel` or `commit`
+[createAssetAndPaths](createAssetAndPaths) or
+[PostCreateAsset](PostCreateAsset). Katana will call the `cancel` or `commit`
 method this provides as needed.
 
 The base transaction class is defined like this:
