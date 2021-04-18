@@ -6,7 +6,7 @@ bool runAssetPluginCommand(
 )
 ```
 
-This arbitrary function is used by Katana to artist operations on `LiveGroup`
+This arbitrary function is used by Katana operations on `LiveGroup`
 nodes. There are only two possible values Katana will use for the `command`
 argument.
 
@@ -27,7 +27,7 @@ The `commandArgs` provides a theoretical way to pass additional named arguments,
 but it unused by Katana.
 
 The [checkPermissions](checkPermissions) function fills a similar role for
-Katana.
+Katana, but isn't used by Katana directly.
 
 Be aware that there can be multiple "releaseLock" commands be sent for a single
 node when unlocking. It seems Katana will only acquire the lock for a

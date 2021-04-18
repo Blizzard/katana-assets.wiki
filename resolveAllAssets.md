@@ -19,14 +19,13 @@ represents an invalid assetId it should generally be unaltered when passed to
 `ret`.
 
 This function is not used as commonly as the regular
-[resolveAsset](resolveAsset) or [resolvePath](resolvePath) functions. It
-will also be called on arbitrary strings, without first being tested with
-[containsAssetIds](containsAssetIds).
+[resolveAsset](resolveAsset) or [resolvePath](resolvePath) functions. Katana
+will often call [containsAssetIds](containsAssetIds) on the string to first
+check if it contains any assetIds, but that checking should not be relied on.
 
-This will be run on arbitrary command line statements, like the `ImageWrite`
-`postScripts` parameter. It will also be run when any string parameter's
-`getFileSequenceValue` method is called.
+This will be run on arbitrary command line values, like the `ImageWrite`
+`postScripts` parameter. 
 
-Parameter expressions also have an `assetResolve` function available which will
-pass a string argument to this method after first checking with
-[containsAssetId].
+Parameter strings have a `getFileSequenceValue` method and `assetResolve`
+expression function defined for string expressions. These will both call
+this method after first confirming with [containsAssetId](containsAssetId).

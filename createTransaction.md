@@ -2,10 +2,10 @@
 AssetTransaction * createTransaction()
 ```
 
-When Katana prepares to render, it may create several assets at once for
+When Katana prepares to render it may create several assets at once for
 multiple Render nodes. It will wrap this operation in a transaction.
 
-This function does not need to be implemented by subclasses. Unlike other asset
+This method does not need to be implemented by subclasses. Unlike other asset
 methods which are abstract and required.
 
 If implemented, the method must return a heap allocated subclass of
@@ -31,11 +31,9 @@ The base transaction class is defined like this:
 ```
 
 Creating and using transactions is entirely optional for an asset plugin. It is
-simplest to not bother.
-
-The downside to not implementing a transaction is that Katana could leave behind
-unused created assets in the case of a failure partway through preparing to
-render.
+simplest to not bother. The downside to not implementing a transaction is that 
+Katana could leave behind unused created assets in the case of a failure partway 
+through preparing to render.
 
 Render nodes have separate "Pre-Render Publish Asset" and "Post-Render Publish
 Asset" actions available in the API and context menus. These are run

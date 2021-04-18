@@ -14,15 +14,10 @@ understandable to an artist without requiring the fully formatted assetId.
 The returned value is used only for display purposes. It is not used to convert
 back into an assetId or used for any other asset plugin calls.
 
-This is used in to define the name used in the top of Katana's main window to
-represent the currently loaded file.
+This is used in Katana's main window to represent the currently loaded file.
 
 This is also used by the `LookFileManager` node and `Importomatic` plugin for
 Alembic references.
-
-This is similar to [getAssetIdForScope](getAssetIdForScope) that Katana
-sometimes uses to simplify an assetId, but those results are intended to still
-valid assetIds.
 
 This is also similar to
 [getUniqueScenegraphLocationFromAssetId](getUniqueScenegraphLocationFromAssetId)

@@ -21,8 +21,7 @@ optional metadata and information about the assetId.
 
 Katana implies there should be a "name" value in the `returnFields` that
 represents the unversioned assetId. If defined there can also be a "version"
-value that represents the fully resolved versioned assetId. But nothing in
-Katana actually uses or expects any fields.
+value that represents the fully resolved versioned assetId.
 
 The simplest possible implementation is to copy the `assetId` into a field in
 the string map. To work with other Katana features this should put an
@@ -39,6 +38,6 @@ action will only be enabled if this method places a "version" value into the
 string map. The main menu passes `includeDefaults` set to true, so this method
 could always include an empty "version" string when `includeDefaults` is true.
 
-The "name" field this returns will be put into the nodegraph root as
-"katanaSceneName". This is the value returned from
-`KatanaFile.GetKatanaSceneName()`
+Katana will call this on the loaded scene. The "name" field this returns will be
+put into the nodegraph root as "katanaSceneName". This is also the value
+returned from `KatanaFile.GetKatanaSceneName()`

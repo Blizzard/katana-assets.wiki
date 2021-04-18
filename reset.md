@@ -3,7 +3,7 @@ void reset()
 ```
 
 This gives the plugin an opportunity to clean up any unneeded state or discard
-any volatile data that is cached.
+volatile data that is cached.
 
 It is a good idea for a production asset plugin to implement some form of
 caching. Some calls like [resolvePath](resolvePath) and

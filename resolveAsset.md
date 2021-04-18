@@ -8,7 +8,7 @@ void  resolveAsset(
 Convert a string that should contain an assetId into a resolved file path. The
 `ret` string should get a copy of the resulting file path.
 
-Mostly Katana will use the [resolveAllAssets](resolveAllAssets) or
+Mostly Katana will use [resolveAllAssets](resolveAllAssets) or
 [resolvePath](resolvePath) plugin methods to convert assetIds into file paths.
 
 If the resulting `ret` is for a sequence of filenames, the frame numbers should

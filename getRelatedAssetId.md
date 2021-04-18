@@ -8,15 +8,13 @@ void  getRelatedAssetId(
 
 Find a related assetId from an arbitrarily defined relationship.
 
-This allows Katana to find related assets from an existing `assetid`.
+This allows Katana to find related assets from an existing `assetId`.
 
 The `relation` argument is an arbitrary string. The only value Katana will
 provide is "argsxml" to help discover parameter information for procedurals that
 come from assetIds.
 
-I the relationship is unknown, this should set `ret` to an empty string. Katana
-will perform normally if this always sets an empty string.
-
+If the relationship is unknown, set `ret` to an empty string.
 Katana will fall back on its default behavior for "argxml" when `ret` is empty.
 This means Katana will search for the files it needs relative to the file path
 for the shared library. When this plugin does provide a value in `ret`, Katana

@@ -10,7 +10,7 @@ Optionally set additional metdata for an asset.
 
 An asset reference could theoretically store additional information about an
 asset like comments, types, users, or timestamps. These values would be exposed
-through the [getAssetAttributes](getAssetAttributes).
+through [getAssetAttributes](getAssetAttributes).
 
 This differs from [getAssetFields](getAssetFields) which are the values that
 uniquely define the asset itself. This function is about setting additional

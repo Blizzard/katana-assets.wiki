@@ -18,7 +18,7 @@ The resulting string must always be copied into the `ret` argument. If the
 incoming `str` has nothing to do with file paths, the incoming string must be
 copied to `ret` without changed.
 
-This is a more featured resolution than [resolveAsset](resolveAsset) or
+This method does more work than than [resolveAsset](resolveAsset) or
 [resolveAllAssets](resolveAllAssets).
 
 This function will likely need to maintain a cache to perform well. While
@@ -29,7 +29,7 @@ same attribute values repeatedly each time they are found in the scenegraph.
 
 Foundry's provided examples and default asset plugin source code have reasonable
 examples of substituting environment variables. Running the frame sequence
-plugin can be done with a couple of lines that look like
+plugin can be done with a couple of lines that look like:
 
 ```cpp
     if (FnKat::DefaultFileSequencePlugin::isFileSequence(path))

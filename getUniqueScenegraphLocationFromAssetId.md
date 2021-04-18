@@ -8,7 +8,7 @@ void  getUniqueScenegraphLocationFromAssetId(
 
 Define a unique fragment of a scenegraph path for an assetId.
 
-This section of a scenegraph path is used when loading multiple assetIds into
+This section of a scenegraph path is used when loading assetIds into
 Katana's scenegraph. It is used by nodes like `Importmatic` and
 `LookFileManager`.
 

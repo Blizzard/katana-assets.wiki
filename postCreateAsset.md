@@ -38,3 +38,4 @@ information about this string map.
 If an error occurs, set the `assetId` to an empty string to indicate a problem.
 There is no way to inform the caller of what went wrong or why. The code can
 call `FnLogError` to at least get information to where someone could see it.
+
