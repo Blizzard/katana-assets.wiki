@@ -39,4 +39,5 @@ Katana also uses this call during the look file resolver.
 The optional example Casting Sheet plugin also has examples of calling this
 method.
 
-TODO - Notes say this can be used by katana batch mode? What does that mean?
+Katana can expose this value as a custom `$VERSION` variable that is
+substituted into the output path of a `Render` node.

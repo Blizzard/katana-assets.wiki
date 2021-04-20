@@ -61,3 +61,10 @@ the CC0 license.
 * <https://learn.foundry.com/katana/dev-guide/Plugins/Asset/Python.html>
 * <https://learn.foundry.com/katana/Content/tg/asset_management_system_plugin_api/asset_management_system.html>
 * <https://learn.foundry.com/katana/Content/tg/asset_management_system_plugin_api/publishing_asset.html>
+
+# Contributors
+
+* [Peter Shinners](https://github.com/PeterShinners) helped assemble the initial
+  version of these documents from notes collected while implementing the Asset
+  API plugin for Blizzard Entertainment. Before that Peter worked at Sony
+  Imageworks on the early, internal versions of Katana.

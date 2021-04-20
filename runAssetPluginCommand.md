@@ -33,9 +33,5 @@ Be aware that there can be multiple "releaseLock" commands be sent for a single
 node when unlocking. It seems Katana will only acquire the lock for a
 `LiveGroup` once. 
 
-Katana will do a respectable job of releasing locks on edited LiveGroup nodes
-when shutting down or closing the current scene. Opening a new Katana scene
-should never start the session with LiveGroups already editable.
-
-TODO are there exposed functions to call custom commands? Probably, but who
-  would ever use them and why?
+Katana will do a respectable job of releasing locks on edited `LiveGroup` nodes
+when shutting down, loading scenes, or deleting nodes. 
