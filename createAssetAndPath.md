@@ -29,7 +29,8 @@ The `assetType` is a string enumerated by Katana's asset type constants like
 The `args` is a customizeable collection of information to control asset
 creation. Common arg values are "versionUp" and "fileExtension". Other values
 are for specific types of output like "colorspace" used by the when creating
-`kFnAssetTypeImage`. These same arguments are passed to 
+`kFnAssetTypeImage`. Many of these `args` will come from the hints provided by
+properties. These same arguments are passed to
 [postAssetCreate](postAssetCreate).
 
 The `createDirectory` controls if Katana wants the actual resolved `assetId`
