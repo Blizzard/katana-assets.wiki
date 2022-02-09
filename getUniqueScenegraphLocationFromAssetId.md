@@ -8,6 +8,14 @@ void  getUniqueScenegraphLocationFromAssetId(
 
 Define a unique fragment of a scenegraph path for an assetId.
 
+This function is called aggressively at render time. Usually for
+any node that is importing external resources, like Alembic geometry
+or KatanaLook materials. It realistically needs to be cached
+to avoid excessive load on external resources. Be aware that this
+will also be called aggressively from multiple threads while
+preparing to render, with multiple threads often requesting the
+same value at the same time. 
+
 This section of a scenegraph path is used when loading assetIds into
 Katana's scenegraph. It is used by nodes like `Importmatic` and
 `LookFileManager`.
