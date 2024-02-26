@@ -17,7 +17,7 @@ This will be something like `.####.` in the filename. The other
 [resolvePath](resolvePath) method has enough information to substitute a
 single numbered filename.,
 
-Katana will still call this function on arbitrary strings, so not every
+Katana will still call this function on arbitrary strings, not every
 `assetId` argument will be considered a valid [isAssetId](isAssetId) value.
-When an invalid `assetId` is provided, it should be copied the the `ret` result
+When an invalid `assetId` is provided, it should be copied to the `ret` result
 argument with no changes.
